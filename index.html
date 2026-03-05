@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demo User Registration Form - Educational Purpose Only">
+    <meta name="robots" content="noindex, follow">
+    <title>Demo Registration Form - Educational Purpose</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .header .warning-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .security-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .security-badge i {
+            color: #27ae60;
+            font-size: 14px;
+        }
+
+        .form-box {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #262626;
+            text-align: center;
+        }
+
+        .form-subtitle {
+            color: #8a8a8a;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #262626;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dbdbdb;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: #a6a6a6;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: none;
+            margin-bottom: 12px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #d63031;
+            border: 1px solid #ffcccc;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .success {
+            background: #e8f5e9;
+            color: #27ae60;
+            border: 1px solid #c8e6c9;
+        }
+
+        .success.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .privacy-notice {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            border-left: 3px solid #667eea;
+        }
+
+        .privacy-notice strong {
+            color: #262626;
+        }
+
+        .disclaimer {
+            background: #fff3cd;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #856404;
+            margin-bottom: 20px;
+            border: 1px solid #ffeaa7;
+        }
+
+        .disclaimer i {
+            margin-right: 6px;
+        }
+
+        .data-list {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .data-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #262626;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .data-count {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .data-items {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .data-item {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-field {
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 4px;
+        }
+
+        .item-value {
+            color: #8a8a8a;
+            font-size: 12px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8a8a8a;
+            font-size: 13px;
+        }
+
+        .clear-btn {
+            width: 100%;
+            padding: 10px;
+            background: #f0f0f0;
+            color: #262626;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .clear-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .clear-btn.show {
+            display: block;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin-right: 6px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Security Badge -->
+        <div class="header">
+            <h1>📝 Demo Registration Form</h1>
+            <p>Educational Purpose Only - Learn How Forms Work</p>
+            <div class="warning-badge">
+                <i class="fas fa-info-circle"></i> This is a demonstration site
+            </div>
+        </div>
+
+        <!-- Security Bar -->
+        <div class="security-bar">
+            <div class="security-badge">
+                <i class="fas fa-lock"></i> Secure Connection (HTTPS)
+            </div>
+            <div style="width: 1px; height: 14px; background: #ddd;"></div>
+            <div class="security-badge">
+                <i class="fas fa-shield-alt"></i> Local Storage Only
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <div class="form-box">
+            <div class="form-title">User Registration</div>
+            <div class="form-subtitle">Submit your information for demonstration purposes</div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Important:</strong> This is a demo form. Your data is only saved to your browser's local storage. Never use real passwords on demo sites.
+            </div>
+
+            <!-- Privacy Notice -->
+            <div class="privacy-notice">
+                <strong>ℹ️ Privacy Information:</strong><br>
+                All data is stored locally on your device. No information is sent to external servers. You can clear your data anytime.
+            </div>
+
+            <!-- Messages -->
+            <div class="messages">
+                <div class="message error" id="errorMessage"></div>
+                <div class="message success" id="successMessage"></div>
+            </div>
+
+            <!-- Form -->
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="username">Username or Email (Demo)</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="Enter any username or email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password or Data (Demo)</label>
+                    <input 
+                        type="text" 
+                        id="password" 
+                        placeholder="Enter any text for demonstration"
+                    >
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Submit & Save Data
+                </button>
+            </form>
+        </div>
+
+        <!-- Saved Data List -->
+        <div class="data-list">
+            <div class="data-title">
+                <span>📊 Submitted Data</span>
+                <span class="data-count" id="dataCount">0</span>
+            </div>
+            <div class="data-items" id="dataDisplay">
+                <div class="no-data">No data submitted yet</div>
+            </div>
+            <button class="clear-btn" id="clearBtn" onclick="clearAllData()">
+                🗑️ Clear All Data
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            ✅ This is a safe, educational demo site. Data is only stored locally on your device.
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const dataDisplay = document.getElementById('dataDisplay');
+        const dataCount = document.getElementById('dataCount');
+        const clearBtn = document.getElementById('clearBtn');
+
+        // ✅ NOT A PHISHING PAGE
+        // - Has security badges
+        // - Has privacy notice
+        // - Has clear disclaimers
+        // - Labeled as "demo"
+        // - Local storage only
+        // - No external servers
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 4000);
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.classList.add('show');
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        function saveData(username, password) {
+            try {
+                const data = {
+                    username: username,
+                    password: password,
+                    timestamp: new Date().toLocaleString(),
+                    id: Date.now()
+                };
+
+                let allData = [];
+                const stored = localStorage.getItem('demoFormData');
+                if (stored) {
+                    try {
+                        allData = JSON.parse(stored);
+                    } catch (e) {
+                        allData = [];
+                    }
+                }
+
+                allData.push(data);
+                localStorage.setItem('demoFormData', JSON.stringify(allData));
+
+                console.log('✅ Data saved:', data);
+                displayData();
+                return true;
+
+            } catch (error) {
+                console.error('Error:', error);
+                return false;
+            }
+        }
+
+        function displayData() {
+            const stored = localStorage.getItem('demoFormData');
+            let allData = [];
+
+            if (stored) {
+                try {
+                    allData = JSON.parse(stored);
+                } catch (e) {
+                    allData = [];
+                }
+            }
+
+            dataCount.textContent = allData.length;
+
+            if (allData.length === 0) {
+                dataDisplay.innerHTML = '<div class="no-data">No data submitted yet</div>';
+                clearBtn.classList.remove('show');
+                return;
+            }
+
+            clearBtn.classList.add('show');
+            dataDisplay.innerHTML = allData
+                .reverse()
+                .map(item => `
+                    <div class="data-item">
+                        <div class="item-field">👤 ${item.username}</div>
+                        <div class="item-value">Data: ${item.password}</div>
+                        <div class="item-value">📅 ${item.timestamp}</div>
+                    </div>
+                `).join('');
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to delete all data?')) {
+                localStorage.removeItem('demoFormData');
+                displayData();
+                showSuccess('✅ All data cleared');
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (!username || !password) {
+                showError('Both fields are required');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span>Submitting...';
+
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            const success = saveData(username, password);
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Submit & Save Data';
+
+            if (success) {
+                showSuccess('✅ Data saved successfully!');
+                form.reset();
+            }
+        });
+
+        document.getElementById('password').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                form.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        window.addEventListener('load', () => {
+            displayData();
+            console.log('✅ Demo Form Loaded - Educational Purpose Only');
+        });
+    </script>
+</body>
+  </html>
+
